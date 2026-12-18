@@ -11,11 +11,19 @@ export const registerUser = async ({ name, email, password }) => {
 
   const hashedPassword = await hashPassword(password);
 
-  const user = await User.create({
-    name,
-    email,
-    password: hashedPassword,
-  });
+  let user;
+  try {
+    user = await User.create({
+      name,
+      email,
+      password: hashedPassword,
+    });
+  } catch (error) {
+    if (error.code === 11000) {
+      throw createError(409, 'Email in use');
+    }
+    throw error;
+  }
 
   const session = await createSession(user._id);
 
