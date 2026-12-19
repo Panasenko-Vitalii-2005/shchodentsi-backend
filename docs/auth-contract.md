@@ -110,6 +110,17 @@ with frontend developers before deployment.
 2. Delete the current session.
 3. Clear authentication cookies.
 
+### Current user
+
+`GET /api/users/me` uses `authenticate` followed by `getCurrentUserController`.
+The controller returns the user loaded by the middleware without another database query.
+
+- `200`: `{ status: 200, message: 'Successfully fetched current user', data }`.
+- `data`: `_id`, `name`, `email`, `avatarUrl`, `savedArticles`, `createdAt`, `updatedAt`.
+- `401`: missing access token, unknown session, expired access token, or missing user.
+- Passwords and session tokens are excluded from the response.
+- No request body or parameters are required.
+
 ### Refresh
 
 1. Read refreshToken cookie.
@@ -131,7 +142,12 @@ Use a development database only.
 
 Shared models and utilities passed database smoke tests.
 
-HTTP controllers, authentication middleware, cookie handling,
-request validation and refresh rotation are not implemented yet.
+Authentication middleware and the current user endpoint are implemented.
+Registration, login, logout, refresh, cookie handling, request validation,
+and refresh rotation are not implemented in dev yet.
+
+Run `npm run test:current-user` for HTTP tests using mocked database queries.
+These tests exercise the router, authentication middleware, and controller,
+but do not verify a live MongoDB connection or the login cookie flow.
 
 This contract is subject to team approval.
