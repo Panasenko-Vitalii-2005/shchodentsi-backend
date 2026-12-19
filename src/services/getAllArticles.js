@@ -1,11 +1,12 @@
 import { Article } from '../models/Article.js';
 import { Category } from '../models/Category.js';
+import { createError } from '../utils/createError.js';
 
-const createRequestError = (message) => {
-  const error = new Error(message);
-  error.status = 400;
-  return error;
-};
+// const createRequestError = (message) => {
+//   const error = new Error(message);
+//   error.status = 400;
+//   return error;
+// };
 
 export const getAllArticles = async ({ page, perPage, categoryId, type }) => {
   const filter = {};
@@ -13,7 +14,7 @@ export const getAllArticles = async ({ page, perPage, categoryId, type }) => {
   if (categoryId !== 'all') {
     const foundCategory = await Category.findOne({ _id: categoryId });
 
-    if (!foundCategory) throw createRequestError('Bad request');
+    if (!foundCategory) throw createError(400, 'Bad request');
 
     filter.category = foundCategory._id;
   }
