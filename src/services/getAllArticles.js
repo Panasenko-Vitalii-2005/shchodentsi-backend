@@ -3,17 +3,15 @@ import { Category } from '../models/Category.js';
 
 const createRequestError = (message) => {
   const error = new Error(message);
-  error.status = 404;
+  error.status = 400;
   return error;
 };
 
-const getAllArticles = async (req, res) => {
-  const { page = 1, perPage = 3, category = 'all', type } = req.query;
-
+export const getAllArticles = async ({ page, perPage, categoryId, type }) => {
   const filter = {};
 
-  if (category !== 'all') {
-    const foundCategory = await Category.findOne({ name: category });
+  if (categoryId !== 'all') {
+    const foundCategory = await Category.findOne({ _id: categoryId });
 
     if (!foundCategory) throw createRequestError('Bad request');
 
@@ -43,14 +41,14 @@ const getAllArticles = async (req, res) => {
             savesCount: { $size: '$savedByUsers' },
           },
         },
-        { $sort: { savesCount: -1, createdAt: -1 } },
+        { $sort: { savesCount: -1, createdAt: -1, _id: -1 } },
         { $skip: Number(skip) },
         { $limit: Number(perPage) },
         { $project: { savedByUsers: 0 } },
       ]),
     ]);
   } else {
-    const articlesQuery = Article.find(filter);
+    const articlesQuery = Article.find(filter).sort({ createdAt: -1, _id: -1 });
 
     [totalArticles, articles] = await Promise.all([
       articlesQuery.clone().countDocuments(),
@@ -58,15 +56,5 @@ const getAllArticles = async (req, res) => {
     ]);
   }
 
-  const totalPages = Math.ceil(totalArticles / perPage);
-
-  return res.status(200).json({
-    page: Number(page),
-    perPage: Number(perPage),
-    totalArticles,
-    totalPages,
-    articles,
-  });
+  return { totalArticles, articles };
 };
-
-export default getAllArticles;
