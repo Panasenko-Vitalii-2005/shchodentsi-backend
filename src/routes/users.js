@@ -1,5 +1,8 @@
 import { Router } from 'express';
+import { celebrate } from 'celebrate';
 import { notImplemented } from '../middlewares/notImplemented.js';
+import { getUserProfileWithArticles } from '../controllers/users/getUserProfileWithArticles.js';
+import { getUserProfileWithArticlesSchema } from '../validation/users/getUserProfileWithArticlesValidator.js';
 
 const router = Router();
 
@@ -11,6 +14,6 @@ router.post('/me/saved/:articleId', notImplemented);
 router.delete('/me/saved/:articleId', notImplemented);
 
 // Public endpoints.
-router.get('/:userId', notImplemented);
+router.get('/:userId', celebrate(getUserProfileWithArticlesSchema), getUserProfileWithArticles);
 
 export default router;
