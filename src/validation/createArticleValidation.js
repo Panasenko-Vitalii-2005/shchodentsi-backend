@@ -1,6 +1,10 @@
 import validator from 'validator';
 
 export const validateCreateArticle = (body) => {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return ['Request body is required'];
+  }
+
   const errors = [];
 
   if (
@@ -23,14 +27,15 @@ export const validateCreateArticle = (body) => {
     errors.push('Category must be a valid ObjectId');
   }
 
-  const parsedRate = Number(body.rate);
-  if (
-    body.rate === undefined ||
-    body.rate === '' ||
-    Number.isNaN(parsedRate) ||
-    parsedRate < 1 ||
-    parsedRate > 10
-  ) {
+  const isValidNumber =
+    typeof body.rate === 'number' && !Number.isNaN(body.rate) && Number.isFinite(body.rate);
+
+  const isValidNumericString =
+    typeof body.rate === 'string' && body.rate.trim() !== '' && !Number.isNaN(Number(body.rate));
+
+  const parsedRate = isValidNumber || isValidNumericString ? Number(body.rate) : NaN;
+
+  if (Number.isNaN(parsedRate) || parsedRate < 1 || parsedRate > 10) {
     errors.push('Rate must be a number between 1 and 10');
   }
 

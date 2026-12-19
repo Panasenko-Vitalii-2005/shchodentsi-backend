@@ -1,16 +1,22 @@
+import { Category } from '../models/Category.js';
 import { createArticle } from '../services/article.js';
 import { validateCreateArticle } from '../validation/createArticleValidation.js';
 
-const createBadRequestError = (message) => {
+const createHttpError = (status, message) => {
   const error = new Error(message);
-  error.status = 400;
+  error.status = status;
   return error;
 };
 
 export const createArticleController = async (req, res) => {
   const errors = validateCreateArticle(req.body);
   if (errors.length > 0) {
-    throw createBadRequestError(errors.join(', '));
+    throw createHttpError(400, errors.join(', '));
+  }
+
+  const existingCategory = await Category.findById(req.body.category);
+  if (!existingCategory) {
+    throw createHttpError(404, 'Category not found');
   }
 
   const articleData = {
