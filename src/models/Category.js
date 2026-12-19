@@ -1,4 +1,4 @@
-import mongoose from 'mongoose';
+import mongoose, { Schema } from 'mongoose';
 
 const categorySchema = new mongoose.Schema(
   {
@@ -10,13 +10,12 @@ const categorySchema = new mongoose.Schema(
     slug: {
       type: String,
       required: true,
-      unique: true,
       trim: true,
+      lowercase: true,
+      unique: true,
     },
   },
-  {
-    versionKey: false,
-  },
+  { timestamps: true, versionKey: false },
 );
 
 export const Category = mongoose.model('Category', categorySchema);
