@@ -1,6 +1,5 @@
 import express from 'express';
 import cors from 'cors';
-import { errors } from 'celebrate';
 import cookieParser from 'cookie-parser';
 import apiRouter from './routes/index.js';
 import { notFound } from './middlewares/notFound.js';
@@ -31,7 +30,6 @@ export const createApp = () => {
   app.use('/api', apiRouter);
 
   app.use(notFound);
-  app.use(errors());
   app.use(errorHandler);
 
   return app;

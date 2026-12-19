@@ -1,6 +1,19 @@
+import { isCelebrateError } from 'celebrate';
+
 export const errorHandler = (err, req, res, next) => {
   if (res.headersSent) {
     return next(err);
+  }
+
+  if (isCelebrateError(err)) {
+    const details = Array.from(err.details.values())
+      .map((joiError) => joiError.message)
+      .join('; ');
+
+    return res.status(400).json({
+      status: 400,
+      message: details || 'Validation failed',
+    });
   }
 
   const candidate = err.statusCode ?? err.status;
