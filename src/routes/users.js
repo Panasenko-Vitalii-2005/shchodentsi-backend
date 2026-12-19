@@ -2,7 +2,6 @@ import { Router } from 'express';
 import { getCurrentUserController } from '../controllers/getCurrentUserController.js';
 import { authenticate } from '../middlewares/authenticate.js';
 import { notImplemented } from '../middlewares/notImplemented.js';
-import { authenticate } from '../middlewares/authenticate.js';
 import {
   addSavedArticleController,
   removeSavedArticleController,
