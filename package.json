@@ -9,7 +9,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",
-    "test:db": "node scripts/test-database.js"
+    "test:db": "node scripts/test-database.js",
+    "test:current-user": "node --test tests/get-current-user.test.js"
   },
   "keywords": [],
   "author": "",
