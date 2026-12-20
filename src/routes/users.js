@@ -1,7 +1,10 @@
 import { Router } from 'express';
+import { celebrate } from 'celebrate';
+import { notImplemented } from '../middlewares/notImplemented.js';
+import { getUserProfileWithArticles } from '../controllers/users/getUserProfileWithArticles.js';
+import { getUserProfileWithArticlesSchema } from '../validation/users/getUserProfileWithArticlesValidator.js';
 import { getCurrentUserController } from '../controllers/getCurrentUserController.js';
 import { authenticate } from '../middlewares/authenticate.js';
-import { notImplemented } from '../middlewares/notImplemented.js';
 import {
   addSavedArticleController,
   removeSavedArticleController,
@@ -18,6 +21,6 @@ router.post('/me/saved/:articleId', authenticate, addSavedArticleController);
 router.delete('/me/saved/:articleId', authenticate, removeSavedArticleController);
 
 // Public endpoints.
-router.get('/:userId', notImplemented);
+router.get('/:userId', celebrate(getUserProfileWithArticlesSchema), getUserProfileWithArticles);
 
 export default router;
