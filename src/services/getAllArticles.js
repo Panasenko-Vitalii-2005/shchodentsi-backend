@@ -2,12 +2,6 @@ import { Article } from '../models/Article.js';
 import { Category } from '../models/Category.js';
 import { createError } from '../utils/createError.js';
 
-// const createRequestError = (message) => {
-//   const error = new Error(message);
-//   error.status = 400;
-//   return error;
-// };
-
 export const getAllArticles = async ({ page, perPage, categoryId, type }) => {
   const filter = {};
 
@@ -32,8 +26,22 @@ export const getAllArticles = async ({ page, perPage, categoryId, type }) => {
         {
           $lookup: {
             from: 'users',
-            localField: '_id',
-            foreignField: 'savedArticles',
+            let: {
+              articleId: '$_id',
+              articleOwnerId: '$ownerId',
+            },
+            pipeline: [
+              {
+                $match: {
+                  $expr: {
+                    $and: [
+                      { $in: ['$$articleId', '$savedArticles'] },
+                      { $ne: ['$_id', '$$articleOwnerId'] },
+                    ],
+                  },
+                },
+              },
+            ],
             as: 'savedByUsers',
           },
         },
