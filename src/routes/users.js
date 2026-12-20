@@ -6,14 +6,14 @@ import {
   addSavedArticleController,
   removeSavedArticleController,
 } from '../controllers/savedArticles.js';
+import { getMyArticles, getSavedArticles } from '../controllers/userArticles.js';
+import { validatePagination } from '../validation/userArticles.js';
 
 const router = Router();
 
 router.get('/me', authenticate, getCurrentUserController);
-
-// Remaining private endpoints: implementation pending.
-router.get('/me/articles', notImplemented);
-router.get('/me/saved', notImplemented);
+router.get('/me/articles', authenticate, validatePagination, getMyArticles);
+router.get('/me/saved', authenticate, validatePagination, getSavedArticles);
 router.post('/me/saved/:articleId', authenticate, addSavedArticleController);
 router.delete('/me/saved/:articleId', authenticate, removeSavedArticleController);
 
