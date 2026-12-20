@@ -1,6 +1,6 @@
 const DEFAULT_PAGE = 1;
-const DEFAULT_LIMIT = 10;
-const MAX_LIMIT = 50;
+const DEFAULT_PER_PAGE = 10;
+const MAX_PER_PAGE = 50;
 
 const createBadRequestError = (message) => {
   const error = new Error(message);
@@ -20,13 +20,15 @@ export const validatePagination = (req, res, next) => {
     return next(createBadRequestError('page must be a positive integer'));
   }
 
-  const limit = parsePositiveInteger(req.query.limit, DEFAULT_LIMIT);
-  if (limit === null || limit > MAX_LIMIT) {
+  const perPage = parsePositiveInteger(req.query.perPage, DEFAULT_PER_PAGE);
+  if (perPage === null || perPage > MAX_PER_PAGE) {
     return next(
-      createBadRequestError(`limit must be an integer from 1 to ${MAX_LIMIT}`),
+      createBadRequestError(
+        `perPage must be an integer from 1 to ${MAX_PER_PAGE}`,
+      ),
     );
   }
 
-  res.locals.pagination = { page, limit, skip: (page - 1) * limit };
+  res.locals.pagination = { page, perPage, skip: (page - 1) * perPage };
   next();
 };

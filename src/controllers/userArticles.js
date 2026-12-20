@@ -9,7 +9,7 @@ export const getMyArticles = async (req, res, next) => {
 
     res.status(200).json({
       status: 200,
-      message: 'Successfully retrieved user articles',
+      message: 'User articles fetched successfully',
       data,
     });
   } catch (error) {
@@ -26,7 +26,7 @@ export const getSavedArticles = async (req, res, next) => {
 
     res.status(200).json({
       status: 200,
-      message: 'Successfully retrieved saved articles',
+      message: 'User saved articles fetched successfully',
       data,
     });
   } catch (error) {

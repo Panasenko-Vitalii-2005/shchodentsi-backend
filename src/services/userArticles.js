@@ -1,14 +1,19 @@
 import { Article } from '../models/Article.js';
 
-const getPaginatedArticles = async (filter, { page, limit, skip }) => {
+const getPaginatedArticles = async (filter, { page, perPage, skip }) => {
   const [items, total] = await Promise.all([
-    Article.find(filter).sort({ date: -1, _id: -1 }).skip(skip).limit(limit),
+    Article.find(filter).sort({ date: -1, _id: -1 }).skip(skip).limit(perPage),
     Article.countDocuments(filter),
   ]);
 
   return {
     items,
-    pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
+    pagination: {
+      page,
+      perPage,
+      total,
+      totalPages: Math.ceil(total / perPage),
+    },
   };
 };
 
