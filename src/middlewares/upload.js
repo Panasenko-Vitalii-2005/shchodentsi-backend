@@ -10,6 +10,9 @@ const multerUpload = multer({
   storage: multer.memoryStorage(),
   limits: {
     fileSize: 1 * 1024 * 1024,
+    files: 1,
+    fields: 5,
+    parts: 6,
   },
   fileFilter: (_req, file, cb) => {
     if (!file.mimetype || !file.mimetype.startsWith('image/')) {
@@ -24,8 +27,11 @@ export const uploadArticleImage = (req, res, next) => {
     if (!err) {
       return next();
     }
-    if (err instanceof multer.MulterError && err.code === 'LIMIT_FILE_SIZE') {
-      return next(createBadRequestError('Image size must not exceed 1MB'));
+    if (err instanceof multer.MulterError) {
+      if (err.code === 'LIMIT_FILE_SIZE') {
+        return next(createBadRequestError('Image size must not exceed 1MB'));
+      }
+      return next(createBadRequestError(err.message));
     }
     if (!err.status) {
       err.status = 400;
