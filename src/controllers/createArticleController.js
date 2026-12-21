@@ -1,6 +1,7 @@
 import { Category } from '../models/Category.js';
 import { createArticle } from '../services/article.js';
 import { validateCreateArticle } from '../validation/createArticleValidation.js';
+import { saveFileToCloudinary } from '../utils/saveFileToCloudinary.js';
 
 const createHttpError = (status, message) => {
   const error = new Error(message);
@@ -9,6 +10,10 @@ const createHttpError = (status, message) => {
 };
 
 export const createArticleController = async (req, res) => {
+  if (!req.file) {
+    throw createHttpError(400, 'Article image is required');
+  }
+
   const errors = validateCreateArticle(req.body);
   if (errors.length > 0) {
     throw createHttpError(400, errors.join(', '));
@@ -19,19 +24,15 @@ export const createArticleController = async (req, res) => {
     throw createHttpError(404, 'Category not found');
   }
 
-  const articleData = {
+  const uploadResult = await saveFileToCloudinary(req.file);
+
+  const newArticle = await createArticle({
     title: req.body.title.trim(),
     article: req.body.article.trim(),
     category: req.body.category,
-    rate: Number(req.body.rate),
+    img: uploadResult.secure_url,
     ownerId: req.user._id,
-  };
-
-  if (req.body.img && req.body.img.trim() !== '') {
-    articleData.img = req.body.img.trim();
-  }
-
-  const newArticle = await createArticle(articleData);
+  });
 
   res.status(201).json({
     status: 201,
