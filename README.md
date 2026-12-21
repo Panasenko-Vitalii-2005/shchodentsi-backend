@@ -47,13 +47,14 @@ npm start
 
 ## Scripts
 
-| Command              | Description                        |
-| -------------------- | ---------------------------------- |
-| npm run dev          | Development server with watch mode |
-| npm start            | Start server                       |
-| npm run lint         | ESLint check                       |
-| npm run format       | Format source files                |
-| npm run format:check | Check formatting                   |
+| Command                   | Description                               |
+| ------------------------- | ----------------------------------------- |
+| npm run dev               | Development server with watch mode        |
+| npm start                 | Start server                              |
+| npm run lint              | ESLint check                              |
+| npm run format            | Format source files                       |
+| npm run format:check      | Check formatting                          |
+| npm run test:current-user | Current user HTTP tests (mocked database) |
 
 ## Project Structure
 
@@ -101,6 +102,12 @@ src/
 | POST   | /api/users/me/saved/:articleId | Private |
 | DELETE | /api/users/me/saved/:articleId | Private |
 
+`GET /api/users/me` is implemented and requires a valid `accessToken` cookie.
+It returns `200` with `{ status, message, data }`, where `data` contains
+`_id`, `name`, `email`, `avatarUrl`, `savedArticles`, `createdAt`, and `updatedAt`.
+Passwords and session tokens are never included. Missing, invalid, or expired
+authentication returns `401`.
+
 ### Articles
 
 | Method | Endpoint                  | Access  |
@@ -127,12 +134,12 @@ Initial project foundation.
 - CORS and cookie parsing configured.
 - Global error handling implemented.
 - API route placeholders created.
-- Database integration pending.
-- Authentication and authorization pending.
-- Business logic and validation pending.
+- MongoDB connection and shared models implemented.
+- Authentication middleware and current user endpoint implemented.
+- Remaining endpoint logic and validation pending.
 
 All placeholder endpoints currently return HTTP 501.
-Access labels describe intended access, not implemented protection.
+Access labels on placeholder endpoints describe intended access, not implemented protection.
 API contracts are preliminary and subject to team agreement.
 
 ## Frontend Repository
