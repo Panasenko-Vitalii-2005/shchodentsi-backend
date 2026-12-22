@@ -4,7 +4,8 @@ const articleSchema = new mongoose.Schema(
   {
     img: {
       type: String,
-      default: 'https://ftp.goit.study/img/habits/68498236a100312bea001fe6.webp',
+      required: true,
+      trim: true,
     },
     title: {
       type: String,
@@ -25,7 +26,7 @@ const articleSchema = new mongoose.Schema(
     },
     rate: {
       type: Number,
-      required: true,
+      default: 1,
       min: 1,
       max: 10,
     },
