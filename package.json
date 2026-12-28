@@ -9,6 +9,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",
+    "seed:categories": "node scripts/seed-categories.js",
     "test:db": "node scripts/test-database.js",
     "test:current-user": "node --test tests/get-current-user.test.js"
   },

@@ -45,6 +45,16 @@ npm run dev
 npm start
 ```
 
+### Початкове заповнення категорій
+
+Укажіть `MONGODB_URI` потрібної бази даних у `.env` і виконайте з кореня проєкту:
+
+```bash
+npm run seed:categories
+```
+
+Скрипт додає відсутні початкові категорії за `slug` і виводить кількість доданих та вже наявних категорій. Повторний запуск зберігає наявні документи та їхні `_id`.
+
 ## Scripts
 
 | Command                   | Description                               |
@@ -54,6 +64,7 @@ npm start
 | npm run lint              | ESLint check                              |
 | npm run format            | Format source files                       |
 | npm run format:check      | Check formatting                          |
+| npm run seed:categories   | Seed the initial categories               |
 | npm run test:current-user | Current user HTTP tests (mocked database) |
 
 ## Project Structure
